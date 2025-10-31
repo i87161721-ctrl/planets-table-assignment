@@ -1,0 +1,180 @@
+body {
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+
+}
+
+.stars,
+.twinkling {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: -2;
+}
+
+.stars {
+  background: black url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+  animation: moveStars 100s linear infinite;
+}
+
+.twinkling {
+  background: transparent url('https://www.transparenttextures.com/patterns/tiny-crosses.png') repeat;
+  animation: twinkle 200s linear infinite;
+}
+
+@keyframes moveStars {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: -10000px 5000px;
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.6;
+  }
+}
+
+h1 {
+  color: #ffd700;
+  font-size: 3em;
+  text-shadow: 0 0 30px #ffcc00;
+  font-family: "Orbitron", sans-serif;
+  margin: 50px 0;
+}
+
+table {
+  width: 90%;
+  margin: auto;
+  border-collapse: collapse;
+  border-radius: 20px;
+  position: relative;
+  box-shadow: 0 0 50px rgba(255, 255, 255, 0.3);
+  font-size: 1.2em;
+  animation: glow 4s infinite alternate;
+  backdrop-filter: blur(5px);
+  /* overflow: hidden; */
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 25px #00ffff;
+  }
+
+  50% {
+    box-shadow: 0 0 40px #ff66ff;
+  }
+
+  100% {
+    box-shadow: 0 0 25px #00ffff;
+  }
+}
+
+th,
+td {
+  padding: 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+th {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffcc66;
+  font-size: 1.2em;
+  letter-spacing: 1px;
+}
+
+tr:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transition: 0.5s;
+  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+
+td img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  transition: transform 1s ease, box-shadow 0.5s ease;
+}
+
+td img:hover {
+  transform: rotate(360deg) scale(1.1);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+}
+
+.planet-name {
+  display: block;
+  margin-top: 5px;
+  font-weight: bold;
+  color: #ffb6c1;
+  text-shadow: 0 0 10px #ffb6c1;
+}
+
+.tooltip {
+  visibility: hidden;
+  opacity: 0;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  text-align: center;
+  padding: 10px 15px;
+  border-radius: 10px;
+  position: absolute;
+  top: -110%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  font-size: 0.9em;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  transition: opacity 0.4s ease, top 0.4s ease;
+}
+
+.planet:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+  top: -130%;
+}
+
+
+footer {
+  margin-top: 50px;
+  color: #ccc;
+  font-size: 1.2em;
+  text-shadow: 0 0 15px #999;
+  letter-spacing: 1px;
+  animation: shimmer 5s infinite alternate;
+}
+
+@keyframes shimmer {
+  0% {
+    color: #ccc;
+    text-shadow: 0 0 10px #66ffff;
+  }
+
+  50% {
+    color: #fff;
+    text-shadow: 0 0 20px #ff66ff;
+  }
+
+  100% {
+    color: #ccc;
+    text-shadow: 0 0 10px #66ffff;
+  }
+}
